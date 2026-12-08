@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stellarepic": {
+      "type": "http",
+      "url": "https://api.stellarepic.com/mcp/public"
+    }
+  }
+}

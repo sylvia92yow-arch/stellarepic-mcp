@@ -1,0 +1,23 @@
+{
+  "name": "stellarepic",
+  "version": "3.23.0",
+  "description": "Bilingual historical encyclopedia, 100k+ open knowledge index, timelines, and interactive relationship graphs via zero-auth public MCP.",
+  "author": {
+    "name": "StellarEpic",
+    "url": "https://stellarepic.com"
+  },
+  "homepage": "https://stellarepic.com/developers/",
+  "repository": "https://github.com/sylvia92yow-arch/stellarepic-mcp",
+  "license": "MIT",
+  "keywords": [
+    "history",
+    "encyclopedia",
+    "timeline",
+    "knowledge-graph",
+    "research",
+    "mcp",
+    "citations"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
