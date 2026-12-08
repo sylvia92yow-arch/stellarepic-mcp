@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stellarepic/stellarepic",
+  "title": "StellarEpic",
+  "description": "Historical encyclopedia & timeline MCP with interactive graphs, lineages, and verified sources.",
+  "websiteUrl": "https://stellarepic.com/developers/",
+  "repository": {
+    "url": "https://github.com/sylvia92yow-arch/stellarepic-mcp",
+    "source": "github"
+  },
+  "version": "3.19.1",
+  "icons": [
+    {
+      "src": "https://stellarepic.com/icons/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://stellarepic.com/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://stellarepic.com/mcp/public"
+    }
+  ]
+}
