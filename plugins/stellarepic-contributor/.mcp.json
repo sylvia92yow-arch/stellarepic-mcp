@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "stellarepic_contributor": {
-      "type": "http",
-      "url": "https://stellarepic.com/mcp"
-    }
-  }
-}

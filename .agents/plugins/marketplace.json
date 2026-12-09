@@ -15,18 +15,6 @@
         "authentication": "ON_USE"
       },
       "category": "Research"
-    },
-    {
-      "name": "stellarepic-contributor",
-      "source": {
-        "source": "local",
-        "path": "./plugins/stellarepic-contributor"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Writing"
     }
   ]
 }
