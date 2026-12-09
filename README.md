@@ -3,6 +3,7 @@
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.stellarepic%2Fstellarepic-1f6feb)](https://registry.modelcontextprotocol.io/v0.1/servers/com.stellarepic%2Fstellarepic/versions/latest)
 [![Endpoint](https://img.shields.io/badge/Streamable%20HTTP-Zero%20Login%20Required-2ea043)](https://stellarepic.com/developers/)
 [![Tools](https://img.shields.io/badge/Zero--Auth%20Tools-14-8957e5)](https://api.stellarepic.com/mcp/public)
+[![StellarEpic MCP connector](https://glama.ai/mcp/connectors/com.stellarepic/stellarepic/badges/score.svg)](https://glama.ai/mcp/connectors/com.stellarepic/stellarepic)
 
 **StellarEpic** ([stellarepic.com](https://stellarepic.com)) connects **human history, mentorship/migration lineages, academic citation cascades, and today's breaking news** into one zero-auth bilingual (English & Chinese) MCP server.
 
