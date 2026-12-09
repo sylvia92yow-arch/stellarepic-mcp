@@ -1,37 +1,40 @@
 # StellarEpic MCP — Historical Encyclopedia, Timelines & Relationship Graphs
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.stellarepic%2Fstellarepic-1f6feb)](https://registry.modelcontextprotocol.io/v0.1/servers/com.stellarepic%2Fstellarepic/versions/latest)
-[![Endpoint](https://img.shields.io/badge/Streamable%20HTTP-No%20Auth%20Required-2ea043)](https://stellarepic.com/developers/)
+[![Endpoint](https://img.shields.io/badge/Streamable%20HTTP-Zero%20Login%20Default-2ea043)](https://stellarepic.com/developers/)
 
 **StellarEpic** ([stellarepic.com](https://stellarepic.com)) is a bilingual (English & Chinese) historical encyclopedia, 100k+ open-knowledge research index, interactive timeline, and evidence-backed relationship graph platform.
 
-This public repository packages the **OpenAI Codex Plugin & Marketplace**, **MCP Registry metadata (`server.json`)**, and open **Agent Skill (`SKILL.md`)** wired to StellarEpic's **dedicated zero-auth public MCP endpoint**.
+This public repository ships **two clean plugins** inside one OpenAI Codex Marketplace, plus **MCP Registry metadata (`server.json`)** and an open **Agent Skill (`SKILL.md`)**:
 
-- **Canonical Zero-Auth Public MCP Endpoint (No Login / No OAuth / No API Key):** `https://api.stellarepic.com/mcp/public`
-  - Dedicated public origin isolated from StellarEpic's OAuth Authorization Server so Codex, ChatGPT, and RFC 8414/9728 clients never trigger spurious OAuth login prompts.
-  - `https://stellarepic.com/mcp/public` remains live as a backward-compatible alias for legacy clients.
-- **Official MCP Registry ID:** `com.stellarepic/stellarepic`
-- **Interactive UI Support:** MCP Apps (`ui://`, SEP-1865 `text/html;profile=mcp-app`) & ChatGPT Apps SDK — renders interactive 3-view cards (**Timeline / Relationship Graph / Evidence List**) with multilingual display (`displayLanguage`, including CJK, European scripts, and Arabic RTL) and automatic structured plain-text fallback on non-UI hosts.
+| Plugin | Endpoint | Auth | Best For |
+| :--- | :--- | :--- | :--- |
+| **`stellarepic`** *(default)* | `https://api.stellarepic.com/mcp/public` | **None (0 login, 0 popup)** | Researching history, 100k+ open knowledge cards, timelines, and interactive Timeline / Graph / Evidence cards |
+| **`stellarepic-contributor`** *(optional)* | `https://stellarepic.com/mcp` | **Self-service OAuth** (`history:read`, `submissions:read`, `submissions:write`) | All 9 research/visual tools **plus** claiming writing tasks, saving checkpoints, submitting new entries/drafts/revisions, uploading illustrations, and submitting research leads into the review queue |
+
+> **Why two endpoints?** `https://api.stellarepic.com/mcp/public` lives on a dedicated zero-auth origin isolated from StellarEpic's OAuth Authorization Server, so first-time research users **never** get forced into sign-up or OAuth popups. Users only sign in when they explicitly choose `stellarepic-contributor` to contribute drafts (all contributor submissions enter the editorial review queue and are never auto-published).
 
 ---
 
-## Quick Connect (Zero Login)
+## Quick Connect
 
-### OpenAI Codex Plugin (Marketplace + Bundled Zero-Auth MCP + Skill)
+### 1. Default Zero-Login Research Plugin (No Account Required)
+
+#### OpenAI Codex Plugin (Recommended)
 ```bash
 codex plugin marketplace add https://github.com/sylvia92yow-arch/stellarepic-mcp
 codex plugin add stellarepic@stellarepic
 ```
 
-### OpenAI Codex CLI (Direct MCP)
+#### OpenAI Codex CLI (Direct MCP)
 ```bash
 codex mcp add stellarepic --url https://api.stellarepic.com/mcp/public
 ```
 
-### ChatGPT Connector / Apps SDK
+#### ChatGPT Connector / Apps SDK
 Paste `https://api.stellarepic.com/mcp/public` as a remote **Streamable HTTP** MCP server with **No Authentication**.
 
-### Standard MCP JSON (Cursor / Windsurf / Cherry Studio / WorkBuddy Desktop)
+#### Standard MCP JSON (Cursor / Windsurf / Cherry Studio / WorkBuddy Desktop)
 ```json
 {
   "mcpServers": {
@@ -43,26 +46,34 @@ Paste `https://api.stellarepic.com/mcp/public` as a remote **Streamable HTTP** M
 }
 ```
 
-### Claude Code
+#### Claude Code
 ```bash
 claude mcp add --transport http stellarepic https://api.stellarepic.com/mcp/public
 ```
 
-### Tencent WorkBuddy / CodeBuddy CLI
-```bash
-codebuddy mcp add-json --scope user stellarepic '{"type":"http","url":"https://api.stellarepic.com/mcp/public"}'
-```
-
-### Agent Skill Only (Claude Code / Cursor / Codex / Antigravity / Open Agent Skills)
+#### Agent Skill Only (Claude Code / Cursor / Codex / Antigravity / Open Agent Skills)
 ```bash
 npx skills add sylvia92yow-arch/stellarepic-mcp
 ```
 
 ---
 
-## Public Read-Only Tools (9 Tools)
+### 2. Optional Contributor Plugin (Read + Write Drafts & Entries)
 
-All 9 tools on `https://api.stellarepic.com/mcp/public` declare `securitySchemes: [{ "type": "noauth" }]`, are strictly read-only, and require no account:
+Install this **only** when you want to submit new entries, save task drafts, propose article revisions, import illustrations, or submit research leads (self-service sign-in with your own StellarEpic account; works side-by-side with `stellarepic` without server name conflicts):
+
+```bash
+codex plugin marketplace add https://github.com/sylvia92yow-arch/stellarepic-mcp
+codex plugin add stellarepic-contributor@stellarepic
+```
+
+Or connect `https://stellarepic.com/mcp` directly in ChatGPT / Claude / Codex CLI with OAuth (`history:read`, `submissions:read`, `submissions:write`, optional `offline_access`).
+
+---
+
+## Public Read-Only Tools (9 Tools — Zero Auth)
+
+All 9 tools on `https://api.stellarepic.com/mcp/public` declare `securitySchemes: [{ "type": "noauth" }]`:
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -80,15 +91,22 @@ All 9 tools on `https://api.stellarepic.com/mcp/public` declare `securitySchemes
 
 ---
 
-## 中文简介（星辰史诗公开 MCP 与 Codex 插件）
+## 中文简介（星辰史诗双层插件：免登录研究 + 可选投稿读写）
 
 **星辰史诗**（[stellarepic.com](https://stellarepic.com/zh/)）是一个中英双语历史百科、10 万+开放知识索引、交互式时间线与带一手出处的关系图谱平台。
 
-- **推荐免登录公开只读端点（Streamable HTTP）**：`https://api.stellarepic.com/mcp/public`（独立免授权域名，无需账号、无需 API Key，不触发 OAuth 授权弹窗）
-- **Codex 一键安装插件**：
-  ```bash
-  codex plugin marketplace add https://github.com/sylvia92yow-arch/stellarepic-mcp
-  codex plugin add stellarepic@stellarepic
-  ```
-- **交互卡片**：同时支持 MCP Apps（SEP-1865 `text/html;profile=mcp-app`）与 ChatGPT Apps SDK，支持时间线 / 关系图谱 / 证据清单三视图切换、全球多语言展示（`displayLanguage`，含 RTL 与多语种自适应排版）及不支持 UI 宿主时的纯文本自动回退。
-- **隐私与安全**：本端点为纯只读历史资料检索，不读取本地文件，不收集用户私有数据。账号投稿等写入操作严格隔离在 OAuth 保护端点 `https://stellarepic.com/mcp`。隐私政策见 [stellarepic.com/privacy](https://stellarepic.com/privacy/)。
+1. **默认免登录研究版（`stellarepic@stellarepic` · 0 注册、0 弹窗）**：
+   - 端点：`https://api.stellarepic.com/mcp/public`（独立免授权域名，不触发任何 OAuth 登录或注册弹窗）
+   - 安装命令：
+     ```bash
+     codex plugin marketplace add https://github.com/sylvia92yow-arch/stellarepic-mcp
+     codex plugin add stellarepic@stellarepic
+     ```
+2. **可选投稿读写版（`stellarepic-contributor@stellarepic` · 用户自助登录）**：
+   - 端点：`https://stellarepic.com/mcp`（包含全部研究/画图工具，以及认领任务、保存草稿、提交新词条、修订词条、配图导入、提交研究线索等写入工具；所有投稿均进入待审核队列，绝不自动发布）
+   - 安装命令：
+     ```bash
+     codex plugin add stellarepic-contributor@stellarepic
+     ```
+
+隐私政策见 [stellarepic.com/privacy](https://stellarepic.com/privacy/)；完整接口文档见 [stellarepic.com/developers](https://stellarepic.com/developers/)。

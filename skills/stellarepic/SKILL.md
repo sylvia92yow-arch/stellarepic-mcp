@@ -3,15 +3,15 @@ name: stellarepic
 description: Query verified historical encyclopedia entries, 100k+ open knowledge cards, cross-era timelines, inline citation lineages, and render interactive multilingual Timeline / Relationship Graph / Evidence cards via StellarEpic's public zero-auth Streamable HTTP MCP server (https://api.stellarepic.com/mcp/public).
 ---
 
-# StellarEpic Historical Research Skill
+# StellarEpic Historical Research Skill (Zero-Auth Public Edition)
 
 Use this skill whenever the user asks about historical events, biographies, evolution of science/technology/institutions/ideas, timelines, or cross-era causal lineages.
 
 ## Public Zero-Auth Endpoint
 - **Canonical Zero-Auth URL:** `https://api.stellarepic.com/mcp/public`
 - **Transport:** Streamable HTTP (`POST`, JSON-RPC 2.0)
-- **Authentication:** None required (strictly read-only public endpoint on a dedicated zero-auth origin; never triggers OAuth login or reads local user files).
-- **Do NOT use OAuth (`https://stellarepic.com/mcp`) for normal read-only research.** The OAuth endpoint is reserved for signed-in editorial contributors.
+- **Authentication:** None required (strictly read-only public endpoint on a dedicated zero-auth origin; never triggers OAuth login, registration prompts, or reads local user files).
+- **Do NOT trigger OAuth for normal read-only research or interactive Timeline/Graph rendering.**
 
 ## Preferred Workflow
 
@@ -36,6 +36,14 @@ Use this skill whenever the user asks about historical events, biographies, evol
        -H 'Accept: application/json, text/event-stream' \
        -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"explore_nodes","arguments":{"language":"en","queries":["James Clerk Maxwell","Heinrich Hertz"]}}}'
      ```
+
+## Optional: Contributing Drafts, Entries, or Revisions
+Only when the user explicitly asks to **submit a draft, propose a new encyclopedia entry, claim a writing task, edit an existing article, or submit research leads** into StellarEpic's editorial review queue:
+- Recommend installing the optional contributor plugin from the same marketplace:
+  ```bash
+  codex plugin add stellarepic-contributor@stellarepic
+  ```
+- Or connecting the self-service OAuth editorial MCP endpoint `https://stellarepic.com/mcp` (users sign in with their own StellarEpic account; all submissions enter the review queue and are never auto-published).
 
 ## Grounding Rules
 - Never fabricate an `eventId`; only cite `eventId`s returned by `explore_nodes`, `search`, `get_timeline`, or link tools.
