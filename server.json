@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.stellarepic/stellarepic",
   "title": "StellarEpic",
-  "description": "Historical encyclopedia, 100k+ open knowledge index & timeline MCP with interactive graphs, lineages, and verified sources.",
+  "description": "Unified historical encyclopedia, Wikidata mentorship/migration lineages, OpenAlex citation-spike & butterfly-effect graph, daily trending angles, and interactive timeline/graph MCP.",
   "websiteUrl": "https://stellarepic.com/developers/",
   "repository": {
     "url": "https://github.com/sylvia92yow-arch/stellarepic-mcp",
     "source": "github"
   },
-  "version": "3.24.0",
+  "version": "3.26.0",
   "icons": [
     {
       "src": "https://stellarepic.com/icons/icon-192.png",

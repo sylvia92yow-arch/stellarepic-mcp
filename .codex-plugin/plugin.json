@@ -1,7 +1,7 @@
 {
   "name": "stellarepic",
-  "version": "3.24.0",
-  "description": "Bilingual historical encyclopedia, 100k+ open knowledge index, timelines, and interactive relationship graphs via zero-auth public MCP.",
+  "version": "3.26.0",
+  "description": "Bilingual historical encyclopedia, Wikidata mentorship/migration lineages, OpenAlex citation-spike & butterfly-effect graph, daily trending radar, and interactive timeline/graph cards via zero-auth public MCP.",
   "author": {
     "name": "StellarEpic",
     "url": "https://stellarepic.com"
