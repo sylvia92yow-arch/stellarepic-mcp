@@ -5,6 +5,8 @@
 [![Tools](https://img.shields.io/badge/Zero--Auth%20Tools-14-8957e5)](https://api.stellarepic.com/mcp/public)
 [![StellarEpic MCP connector](https://glama.ai/mcp/connectors/com.stellarepic/stellarepic/badges/score.svg)](https://glama.ai/mcp/connectors/com.stellarepic/stellarepic)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sylvia92yow-arch-stellarepic-mcp-6941dd6d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sylvia92yow-arch-stellarepic-mcp-6941dd6d)
+
 **StellarEpic** ([stellarepic.com](https://stellarepic.com)) connects **human history, mentorship/migration lineages, academic citation cascades, and today's breaking news** into one zero-auth bilingual (English & Chinese) MCP server.
 
 Install **one single plugin** with **zero registration and zero OAuth popups** to:
